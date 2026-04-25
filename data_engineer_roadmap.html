@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Become a Data Engineer — Brutal Realistic Roadmap</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --surface2: #191919;
+    --border: #2a2a2a;
+    --accent: #e8ff47;
+    --accent2: #ff6b35;
+    --accent3: #47c8ff;
+    --text: #f0f0f0;
+    --muted: #888;
+    --muted2: #555;
+    --danger: #ff4444;
+    --success: #44ff88;
+    --warn: #ffaa44;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Manrope', sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; gap: 0; overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  nav a {
+    display: inline-block;
+    padding: 0.9rem 1.1rem;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.04em;
+    color: var(--muted);
+    text-decoration: none; white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  nav a:hover { color: var(--accent); border-color: var(--accent); }
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px; color: var(--accent);
+    font-weight: 500; margin-right: 1.5rem;
+    white-space: nowrap; padding: 0.9rem 0;
+    border-right: 1px solid var(--border);
+    padding-right: 1.5rem;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 5rem 2rem 4rem;
+    max-width: 900px; margin: 0 auto;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-tag {
+    display: inline-block;
+    background: var(--accent);
+    color: #000;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+    padding: 4px 12px; border-radius: 2px;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    line-height: 1.08;
+    color: #fff;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em { color: var(--accent); font-style: italic; }
+  .hero-sub {
+    font-size: 16px; color: var(--muted);
+    max-width: 620px; line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+  .hero-stats {
+    display: flex; flex-wrap: wrap; gap: 2rem;
+  }
+  .hero-stat { }
+  .hero-stat .num {
+    font-family: 'DM Mono', monospace;
+    font-size: 2rem; font-weight: 500;
+    color: var(--accent);
+  }
+  .hero-stat .label { font-size: 12px; color: var(--muted); }
+
+  /* SECTIONS */
+  section {
+    max-width: 900px; margin: 0 auto;
+    padding: 4rem 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; color: var(--accent); letter-spacing: 0.1em;
+    display: block; margin-bottom: 0.5rem;
+  }
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem; color: #fff;
+    line-height: 1.2; margin-bottom: 1.5rem;
+  }
+  h3 {
+    font-size: 14px; font-weight: 700;
+    letter-spacing: 0.05em; color: var(--accent);
+    margin: 2rem 0 0.75rem;
+    text-transform: uppercase;
+  }
+  p { color: #ccc; margin-bottom: 1rem; }
+  p:last-child { margin-bottom: 0; }
+
+  /* BRUTAL BOX */
+  .brutal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent2);
+    border-radius: 6px;
+    padding: 1.25rem 1.5rem;
+    margin: 1.5rem 0;
+  }
+  .brutal-title {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+    color: var(--accent2); margin-bottom: 0.5rem;
+    text-transform: uppercase;
+  }
+  .brutal p { color: #bbb; font-size: 14px; margin-bottom: 0.5rem; }
+
+  /* REALITY CHECK */
+  .reality {
+    background: rgba(255,68,68,0.08);
+    border: 1px solid rgba(255,68,68,0.25);
+    border-left: 3px solid var(--danger);
+    border-radius: 6px;
+    padding: 1.25rem 1.5rem;
+    margin: 1.5rem 0;
+  }
+  .reality .label { font-size: 11px; font-weight: 700; color: var(--danger); letter-spacing: 0.08em; margin-bottom: 0.5rem; text-transform: uppercase; }
+  .reality p { color: #dda; font-size: 14px; margin-bottom: 0.5rem; }
+
+  /* CARD GRID */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem; margin: 1.5rem 0;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.25rem;
+  }
+  .card-icon { font-size: 24px; margin-bottom: 0.75rem; }
+  .card-title { font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 0.5rem; }
+  .card-body { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* TABLE */
+  .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 0.6rem 1rem;
+    text-align: left; color: var(--muted);
+    font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  td {
+    border: 1px solid var(--border);
+    padding: 0.6rem 1rem;
+    color: #ccc; vertical-align: top;
+  }
+  tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+  td.green { color: var(--success); font-weight: 600; }
+  td.warn { color: var(--warn); font-weight: 600; }
+  td.red { color: var(--danger); font-weight: 600; }
+  td.accent { color: var(--accent); font-weight: 600; }
+  td.mono { font-family: 'DM Mono', monospace; font-size: 12px; }
+
+  /* TIMELINE */
+  .timeline { margin: 1.5rem 0; }
+  .tl-item {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 1.5rem;
+    margin-bottom: 0;
+    position: relative;
+  }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: 119px; top: 0; bottom: 0;
+    width: 1px; background: var(--border);
+  }
+  .tl-time {
+    text-align: right;
+    padding-top: 1.25rem;
+    padding-right: 1.5rem;
+  }
+  .tl-time .days {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px; color: var(--accent); font-weight: 500;
+    display: block;
+  }
+  .tl-time .label { font-size: 11px; color: var(--muted); }
+  .tl-content {
+    padding: 1.25rem 0 2rem 1.5rem;
+    position: relative;
+  }
+  .tl-content::before {
+    content: '';
+    position: absolute;
+    left: -5px; top: 1.5rem;
+    width: 9px; height: 9px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+  .tl-title { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 0.4rem; }
+  .tl-body { font-size: 13px; color: var(--muted); line-height: 1.65; }
+  .tl-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.75rem; }
+  .tag {
+    font-size: 11px; font-weight: 600;
+    padding: 3px 10px; border-radius: 3px;
+    background: rgba(232,255,71,0.1); color: var(--accent);
+    border: 1px solid rgba(232,255,71,0.2);
+  }
+  .tag.blue { background: rgba(71,200,255,0.1); color: var(--accent3); border-color: rgba(71,200,255,0.2); }
+  .tag.orange { background: rgba(255,107,53,0.1); color: var(--accent2); border-color: rgba(255,107,53,0.2); }
+  .tag.red { background: rgba(255,68,68,0.1); color: var(--danger); border-color: rgba(255,68,68,0.2); }
+
+  /* SALARY BARS */
+  .salary-row { margin-bottom: 1.25rem; }
+  .salary-label {
+    display: flex; justify-content: space-between;
+    font-size: 13px; margin-bottom: 5px;
+  }
+  .salary-name { color: #ccc; }
+  .salary-range { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--accent); }
+  .salary-bar-bg {
+    background: var(--surface); border-radius: 3px;
+    height: 8px; overflow: hidden;
+  }
+  .salary-bar {
+    height: 100%; border-radius: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent3));
+  }
+
+  /* CHECKLIST */
+  .checklist { margin: 1rem 0; }
+  .check-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    margin-bottom: 0.75rem;
+  }
+  .check-icon {
+    width: 18px; height: 18px; flex-shrink: 0;
+    border-radius: 3px; display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700; margin-top: 2px;
+  }
+  .check-icon.must { background: var(--accent); color: #000; }
+  .check-icon.later { background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+  .check-icon.skip { background: rgba(255,68,68,0.15); color: var(--danger); border: 1px solid rgba(255,68,68,0.3); }
+  .check-text { font-size: 13px; color: #bbb; line-height: 1.55; }
+  .check-text strong { color: #fff; }
+
+  /* LINKEDIN SECTION */
+  .li-mock {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 1.5rem 0;
+  }
+  .li-banner {
+    height: 80px;
+    background: linear-gradient(135deg, #1a3a2a, #0d2d4a);
+  }
+  .li-profile-area {
+    padding: 0 1.5rem 1.5rem;
+    position: relative;
+  }
+  .li-avatar {
+    width: 64px; height: 64px;
+    background: var(--accent); border-radius: 50%;
+    border: 3px solid var(--surface);
+    position: absolute; top: -32px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 20px; color: #000;
+  }
+  .li-name { margin-top: 40px; font-size: 16px; font-weight: 700; color: #fff; }
+  .li-headline { font-size: 13px; color: #bbb; margin-bottom: 0.75rem; }
+  .li-section-title { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin: 1rem 0 0.5rem; }
+  .li-item { font-size: 13px; color: #bbb; padding: 4px 0; border-bottom: 1px solid var(--border); }
+  .li-item:last-child { border-bottom: none; }
+
+  /* MINDSET SECTION */
+  .mindset-quote {
+    border-left: 3px solid var(--accent);
+    padding: 1rem 1.5rem;
+    margin: 1.5rem 0;
+    background: var(--surface);
+    border-radius: 0 6px 6px 0;
+  }
+  .mindset-quote p { color: #ddd; font-size: 15px; font-style: italic; margin: 0; }
+
+  /* SKILL MATRIX */
+  .skill-matrix { margin: 1.5rem 0; }
+  .skill-row {
+    display: grid; grid-template-columns: 160px 1fr 100px;
+    gap: 1rem; align-items: center;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .skill-name { color: #ddd; font-weight: 500; }
+  .skill-bar-bg { background: var(--surface); border-radius: 3px; height: 6px; }
+  .skill-bar { height: 6px; border-radius: 3px; }
+  .skill-bar.must { background: var(--accent); }
+  .skill-bar.nice { background: var(--accent3); }
+  .skill-bar.optional { background: var(--muted2); }
+  .skill-level { font-size: 11px; font-weight: 700; text-align: right; }
+  .skill-level.must { color: var(--accent); }
+  .skill-level.nice { color: var(--accent3); }
+  .skill-level.optional { color: var(--muted); }
+
+  /* GROWTH CHART */
+  .growth-track { margin: 1.5rem 0; }
+  .growth-row {
+    display: grid; grid-template-columns: 90px 1fr 140px;
+    gap: 1rem; align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .growth-age { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--muted); }
+  .growth-title { font-size: 13px; color: #ddd; font-weight: 600; }
+  .growth-title .sub { font-size: 11px; color: var(--muted); font-weight: 400; }
+  .growth-salary { font-family: 'DM Mono', monospace; font-size: 13px; color: var(--accent); text-align: right; }
+
+  /* FOOTER */
+  footer {
+    max-width: 900px; margin: 0 auto;
+    padding: 3rem 2rem;
+    text-align: center;
+    color: var(--muted2); font-size: 12px;
+  }
+
+  /* CALLOUT */
+  .callout {
+    background: rgba(232,255,71,0.05);
+    border: 1px solid rgba(232,255,71,0.2);
+    border-radius: 6px;
+    padding: 1.25rem 1.5rem;
+    margin: 1.5rem 0;
+  }
+  .callout p { color: #ddd; font-size: 14px; margin-bottom: 0.5rem; }
+  .callout .callout-title { font-size: 11px; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.5rem; }
+
+  /* NO BULLET LISTS */
+  ul { list-style: none; padding: 0; }
+  li { color: #bbb; font-size: 14px; padding: 4px 0 4px 20px; position: relative; line-height: 1.6; }
+  li::before { content: '→'; position: absolute; left: 0; color: var(--muted2); }
+  li strong { color: #fff; }
+
+  @media (max-width: 600px) {
+    .tl-item { grid-template-columns: 1fr; }
+    .tl-item::before { display: none; }
+    .tl-time { text-align: left; padding: 0; }
+    .tl-content { padding: 0.5rem 0 2rem; }
+    .tl-content::before { display: none; }
+    .skill-row { grid-template-columns: 1fr 1fr; }
+    .growth-row { grid-template-columns: 70px 1fr 110px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">DE/ROADMAP</span>
+  <a href="#mindset">Mindset</a>
+  <a href="#role">The Role</a>
+  <a href="#variations">Variations</a>
+  <a href="#responsibilities">Responsibilities</a>
+  <a href="#salary">Salary</a>
+  <a href="#growth">Career Growth</a>
+  <a href="#learning">Learning Plan</a>
+  <a href="#market">Market</a>
+  <a href="#foundations">Foundations</a>
+  <a href="#dsa">DSA/OOP</a>
+  <a href="#entry">Entry Path</a>
+  <a href="#linkedin">LinkedIn</a>
+  <a href="#brand">Brand</a>
+  <a href="#factors">Other Factors</a>
+</nav>
+
+<div class="hero">
+  <span class="hero-tag">BRUTAL REALISTIC ROADMAP · 2025–2026</span>
+  <h1>Become a<br><em>Real</em> Data Engineer</h1>
+  <p class="hero-sub">No sugar-coating. No YouTube hype. This is what the job actually is, what the market actually pays, and exactly what you need to do — starting at 25 — to build an irreversible career in data engineering.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num">~180</div><div class="label">Days to job-ready (realistic)</div></div>
+    <div class="hero-stat"><div class="num">$95K</div><div class="label">Starting salary (US, entry)</div></div>
+    <div class="hero-stat"><div class="num">$180K+</div><div class="label">Senior DE, 5–7 years</div></div>
+    <div class="hero-stat"><div class="num">22%</div><div class="label">Job growth projected (2025–2030)</div></div>
+  </div>
+</div>
+
+<!-- ──────────────── MINDSET ──────────────── -->
+<section id="mindset">
+  <span class="section-num">00 / BEFORE EVERYTHING ELSE</span>
+  <h2>Mindset & Psychology First</h2>
+
+  <div class="reality">
+    <div class="label">Brutal Truth</div>
+    <p>Most people who "want to become a data engineer" will quit within 3 months. Not because the content is hard. Because they never fully decided. You need to decide before you start — not along the way.</p>
+  </div>
+
+  <div class="mindset-quote"><p>"I am not learning to become a data engineer. I am a data engineer who is filling in my gaps. The job title is already mine — I just need the receipts."</p></div>
+
+  <h3>How to Wire Your Brain for This</h3>
+  <p>Stop thinking of yourself as a student. From today, you are a data engineer who happens to be building evidence. Every SQL query you write is production work. Every pipeline you build is a live system. Every blog post you publish is documentation of your expertise. This is not fake it till you make it — this is identity-first learning, which is the only method that actually works.</p>
+
+  <div class="brutal">
+    <div class="brutal-title">Daily Mental Anchors</div>
+    <p>Morning: "What problem in data infrastructure am I solving today?" — not "what am I learning today."</p>
+    <p>When stuck: "Senior engineers google this too. The difference is I know what to google."</p>
+    <p>When comparing yourself to others: "They have 3 years of experience. I am compressing 3 years into 6 months with complete focus."</p>
+    <p>Before bed: "Did I build something, write something, or ship something today?" Yes/No. No judgment — just the habit.</p>
+  </div>
+
+  <h3>What Data Engineers Actually Think About</h3>
+  <p>Real data engineers don't think about Python syntax. They think about: "Is this pipeline idempotent? What happens if this job runs twice? How does this scale to 10x data volume? Who downstream breaks if I change this schema? What's the SLA on this?" Start asking these questions now, even if you don't know the answers yet. The questions train the brain.</p>
+
+  <h3>Kill These Thoughts Now — Permanently</h3>
+  <ul>
+    <li>"I'll start when I finish this course." — You never finish. Start while learning.</li>
+    <li>"I don't have enough experience to post about this." — Junior insight from a learning journey is valuable. Stop gatekeeping yourself.</li>
+    <li>"I'm not ready to apply yet." — You're ready when you can answer 60% of job description requirements. Not 100%.</li>
+    <li>"What if I get a question I don't know?" — That's normal in every interview. Your job is to think out loud, not be omniscient.</li>
+  </ul>
+</section>
+
+<!-- ──────────────── THE ROLE ──────────────── -->
+<section id="role">
+  <span class="section-num">01 / UNDERSTANDING THE ROLE</span>
+  <h2>What is a Data Engineer — Actually</h2>
+
+  <p>A data engineer builds and maintains the infrastructure and systems that move, transform, store, and make data available reliably at scale. You are a plumber + architect of the data world. You don't analyze the data — you make sure the data is there, clean, and ready for the people who do.</p>
+
+  <div class="brutal">
+    <div class="brutal-title">One-line Reality Check</div>
+    <p>Your job is to make sure data flows from source to destination without breaking, at the right frequency, in the right format, at scale — and to rebuild it from scratch when it does break (and it always does).</p>
+  </div>
+
+  <h3>A Real Day in the Life</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-title">8:30 AM — Triage</div>
+      <div class="card-body">Check Slack/PagerDuty for overnight pipeline failures. A DAG (workflow) failed because an upstream API changed its schema. You fix the schema mapping, rerun, validate row counts.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">10 AM — Design Review</div>
+      <div class="card-body">A product manager wants a new metrics dashboard. You talk to the analyst, understand the data needed, and design the data model and pipeline from source to warehouse.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">1 PM — Build</div>
+      <div class="card-body">Writing Python + SQL to build a new transformation pipeline. Implementing dbt models. Writing unit tests. Opening a PR. Getting code review feedback. Iterating.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">3:30 PM — Ops</div>
+      <div class="card-body">Performance issue on a Spark job — it's taking 4x longer than usual. You check query plans, identify a data skew issue, repartition the data, redeploy, monitor.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">4:30 PM — Collaboration</div>
+      <div class="card-body">Sync with the ML team about feature engineering requirements. They need new aggregated features from raw event data. You scope the work, estimate timeline, push back on unrealistic asks.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">5 PM — Documentation</div>
+      <div class="card-body">Update data catalog entries, write runbooks for the new pipeline, document schema changes in the shared wiki. This is not optional at good companies — skip it and be the person everyone hates.</div>
+    </div>
+  </div>
+
+  <div class="reality">
+    <div class="label">What Nobody Tells You</div>
+    <p>60% of your time will be debugging, fixing broken pipelines, chasing data quality issues, and communicating with non-technical stakeholders. Only about 30% is "building new stuff." 10% is meetings you could have been an email. Adjust your expectations now.</p>
+  </div>
+</section>
+
+<!-- ──────────────── VARIATIONS ──────────────── -->
+<section id="variations">
+  <span class="section-num">02 / ROLE VARIATIONS</span>
+  <h2>Different Types of "Data Engineer"</h2>
+
+  <p>This is not one job. The title "Data Engineer" covers very different roles depending on company, size, and data maturity. Here are the real variations you'll encounter in job descriptions:</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Variation</th>
+          <th>Primary Focus</th>
+          <th>Core Tech</th>
+          <th>Who Hires</th>
+          <th>Pay Band</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Data Engineer (Generalist)</strong></td>
+          <td>ETL pipelines, data warehouse, orchestration</td>
+          <td class="mono">Python, SQL, Airflow, Spark, dbt, Cloud</td>
+          <td>Mid-size companies, most common role</td>
+          <td class="accent">$90K–$170K</td>
+        </tr>
+        <tr>
+          <td><strong>Analytics Engineer</strong></td>
+          <td>Data modeling, transformation layer, BI enablement</td>
+          <td class="mono">dbt, SQL, Looker, Snowflake/BigQuery</td>
+          <td>Analytics-focused orgs, agencies</td>
+          <td class="accent">$85K–$160K</td>
+        </tr>
+        <tr>
+          <td><strong>Data Platform Engineer</strong></td>
+          <td>Infrastructure for data — Kafka, lakes, orchestration infra</td>
+          <td class="mono">Kafka, Spark, Flink, Kubernetes, Terraform</td>
+          <td>Large tech companies, data-heavy orgs</td>
+          <td class="accent">$130K–$220K</td>
+        </tr>
+        <tr>
+          <td><strong>Streaming / Real-Time DE</strong></td>
+          <td>Real-time data pipelines, event streaming</td>
+          <td class="mono">Kafka, Flink, Spark Streaming, Kinesis</td>
+          <td>Fintech, AdTech, large tech platforms</td>
+          <td class="accent">$130K–$200K</td>
+        </tr>
+        <tr>
+          <td><strong>ML Data Engineer</strong></td>
+          <td>Feature engineering, training data pipelines, ML infra</td>
+          <td class="mono">Python, Feature stores, Spark, MLflow</td>
+          <td>AI/ML-heavy companies</td>
+          <td class="accent">$140K–$230K</td>
+        </tr>
+        <tr>
+          <td><strong>Data Engineer (Startup)</strong></td>
+          <td>Everything — DE + analyst + sometimes ML</td>
+          <td class="mono">Python, SQL, any cloud, dbt, Airflow</td>
+          <td>Startups under 50 employees</td>
+          <td class="warn">$70K–$130K + equity</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <div class="callout-title">Where to Start?</div>
+    <p>Aim for the Generalist DE role first. It is the most common, most hireable at entry level, and gives you exposure to everything else. From there, you specialize based on what you enjoy and where the market pulls you.</p>
+  </div>
+</section>
+
+<!-- ──────────────── RESPONSIBILITIES ──────────────── -->
+<section id="responsibilities">
+  <span class="section-num">03 / CORE VS CHANGING RESPONSIBILITIES</span>
+  <h2>What You Must Do vs What Evolves</h2>
+
+  <h3>Non-Negotiable Core Responsibilities (Every DE, Every Company)</h3>
+  <ul>
+    <li><strong>Build and maintain ETL/ELT pipelines</strong> — Move data from sources (APIs, databases, files) to storage/warehouses reliably.</li>
+    <li><strong>Data modeling</strong> — Design how data is structured in the warehouse (star schemas, dimensional modeling, etc.).</li>
+    <li><strong>Orchestration</strong> — Schedule, monitor, and manage pipelines. Know when they fail and why.</li>
+    <li><strong>Data quality</strong> — Validate data completeness, freshness, and accuracy. Alert when something's wrong.</li>
+    <li><strong>Documentation</strong> — Maintain data dictionaries, pipeline runbooks, schema documentation.</li>
+    <li><strong>Collaboration</strong> — Work with analysts, scientists, and product/engineering teams to understand data needs.</li>
+    <li><strong>Performance optimization</strong> — Make slow queries/jobs faster. Understand cost implications of large-scale processing.</li>
+  </ul>
+
+  <h3>Changing / Evolving Responsibilities</h3>
+  <ul>
+    <li><strong>Cloud architecture</strong> — Which cloud, which services, how cost-efficient. Changes with company growth and cloud trends.</li>
+    <li><strong>Tooling choices</strong> — Airflow vs Prefect vs Dagster, Snowflake vs BigQuery vs Databricks. This changes every 2–3 years. Learn the concept, not just the tool.</li>
+    <li><strong>AI/ML support</strong> — As companies adopt ML, DEs are increasingly expected to build feature pipelines and manage training data. Growing requirement.</li>
+    <li><strong>Real-time vs batch</strong> — Companies shift from batch to real-time as they mature. You need to evolve with this.</li>
+    <li><strong>DataOps/Governance</strong> — Data contracts, lineage tracking, regulatory compliance (GDPR, HIPAA). Increasingly mandatory.</li>
+  </ul>
+
+  <div class="brutal">
+    <div class="brutal-title">How to Keep Up with What's Changing</div>
+    <p>Follow: DataEngineeringWeekly newsletter, Benn Stancil's substack, Tristan Handy (dbt), Seattle Data Guy on YouTube. Attend dbt Coalesce, Data Council talks. Join the dbt Slack community. Read architecture blogs from Uber, Netflix, Airbnb eng blogs — they publish what they actually use.</p>
+  </div>
+</section>
+
+<!-- ──────────────── SALARY ──────────────── -->
+<section id="salary">
+  <span class="section-num">04 / COMPENSATION</span>
+  <h2>Realistic Salaries — No Fluff</h2>
+
+  <p>These are US-based numbers (2025). Non-US markets: India is roughly 15–20% of US number for equivalent roles. UK/Germany/Netherlands: 55–75% of US. Remote roles often pay US rates if the company is US-based. Numbers below are base only — add 20–40% for equity/bonus at good companies.</p>
+
+  <h3>By Experience Level (US)</h3>
+  <div class="salary-row">
+    <div class="salary-label"><span class="salary-name">Entry Level (0–1 yr)</span><span class="salary-range">$80K – $110K</span></div>
+    <div class="salary-bar-bg"><div class="salary-bar" style="width:35%"></div></div>
+  </div>
+  <div class="salary-row">
+    <div class="salary-label"><span class="salary-name">Junior (1–2 yr)</span><span class="salary-range">$100K – $135K</span></div>
+    <div class="salary-bar-bg"><div class="salary-bar" style="width:48%"></div></div>
+  </div>
+  <div class="salary-row">
+    <div class="salary-label"><span class="salary-name">Mid-Level (2–4 yr)</span><span class="salary-range">$130K – $165K</span></div>
+    <div class="salary-bar-bg"><div class="salary-bar" style="width:62%"></div></div>
+  </div>
+  <div class="salary-row">
+    <div class="salary-label"><span class="salary-name">Senior (4–7 yr)</span><span class="salary-range">$160K – $200K</span></div>
+    <div class="salary-bar-bg"><div class="salary-bar" style="width:78%"></div></div>
+  </div>
+  <div class="salary-row">
+    <div class="salary-label"><span class="salary-name">Staff / Lead (7–12 yr)</span><span class="salary-range">$190K – $260K</span></div>
+    <div class="salary-bar-bg"><div class="salary-bar" style="width:92%"></div></div>
+  </div>
+  <div class="salary-row">
+    <div class="salary-label"><span class="salary-name">Principal / Director (12+ yr)</span><span class="salary-range">$230K – $400K+</span></div>
+    <div class="salary-bar-bg"><div class="salary-bar" style="width:100%"></div></div>
+  </div>
+
+  <h3>By Company Type (Senior level, 5yr exp)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Company Type</th><th>Base</th><th>Total Comp</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>FAANG / Big Tech</td><td class="green">$170K–$220K</td><td class="green">$250K–$450K+</td><td>High bar to enter, RSU-heavy</td></tr>
+        <tr><td>Series B–D Startup</td><td class="accent">$150K–$190K</td><td class="accent">$180K–$250K + equity</td><td>Equity could 10x or zero</td></tr>
+        <tr><td>Enterprise (non-tech)</td><td class="warn">$120K–$160K</td><td class="warn">$140K–$190K</td><td>Slower, more stable</td></tr>
+        <tr><td>Consulting / Agency</td><td class="warn">$90K–$140K</td><td class="warn">$100K–$160K</td><td>Breadth of exposure, lower ceiling</td></tr>
+        <tr><td>Contract / Freelance</td><td class="green">$90–$150/hr</td><td class="green">$180K–$300K</td><td>No benefits, higher gross</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="reality">
+    <div class="label">Brutal Truth on Salary</div>
+    <p>The difference between $120K and $200K at the same experience level is almost entirely: (1) company you work for, (2) your negotiation skills, (3) your ability to switch jobs every 2–3 years. Loyal employees get 3% raises. Job hoppers get 25% raises. This is not a secret — it's just uncomfortable.</p>
+  </div>
+</section>
+
+<!-- ──────────────── GROWTH ──────────────── -->
+<section id="growth">
+  <span class="section-num">05 / CAREER TRAJECTORY</span>
+  <h2>From 25 to End of Career — Realistic Arc</h2>
+
+  <div class="growth-track">
+    <div class="growth-row">
+      <div class="growth-age">Age 25–26</div>
+      <div class="growth-title">Junior Data Engineer <div class="sub">Learning while working. High imposter syndrome. Normal.</div></div>
+      <div class="growth-salary">$85K–$110K</div>
+    </div>
+    <div class="growth-row">
+      <div class="growth-age">Age 27–29</div>
+      <div class="growth-title">Data Engineer (Mid) <div class="sub">You own pipelines. You debug without help. You're trusted.</div></div>
+      <div class="growth-salary">$130K–$155K</div>
+    </div>
+    <div class="growth-row">
+      <div class="growth-age">Age 30–33</div>
+      <div class="growth-title">Senior Data Engineer <div class="sub">You design systems. You mentor. You lead projects. You push back on bad ideas.</div></div>
+      <div class="growth-salary">$165K–$200K</div>
+    </div>
+    <div class="growth-row">
+      <div class="growth-age">Age 34–38</div>
+      <div class="growth-title">Staff DE / Data Architect / Tech Lead <div class="sub">Cross-team influence. Set standards. Define the data strategy.</div></div>
+      <div class="growth-salary">$200K–$260K</div>
+    </div>
+    <div class="growth-row">
+      <div class="growth-age">Age 39–45</div>
+      <div class="growth-title">Engineering Manager / Principal / Head of Data <div class="sub">Fork: people management (Director path) or deep IC (Principal path). Both pay well.</div></div>
+      <div class="growth-salary">$230K–$350K</div>
+    </div>
+    <div class="growth-row">
+      <div class="growth-age">Age 45–55+</div>
+      <div class="growth-title">VP Engineering / CTO / Fractional CDO / Consulting <div class="sub">Or: stay IC at a high level and consult on the side. By 45, 20 years of data systems knowledge is irreplaceable.</div></div>
+      <div class="growth-salary">$300K–$600K+</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-title">The Alternative Arc — Consulting</div>
+    <p>By age 35, with 10 years of experience across 3–4 companies, many senior DEs go independent. $100–$150/hr contract rate is realistic. $200/hr is achievable at the peak. Companies pay premium for specialists who solve specific problems fast. This is a serious path worth building toward deliberately.</p>
+  </div>
+
+  <div class="brutal">
+    <div class="brutal-title">Will Data Engineering Exist in 20 Years?</div>
+    <p>Yes. AI will automate parts of it (generating SQL, boilerplate pipelines) but will not replace the systems thinking, architecture decisions, debugging complex distributed failures, or stakeholder translation. The job will evolve, not disappear. Every tool generation since 2010 has "replaced" DEs — and there are more DE jobs today than ever. The people who got replaced were the ones who refused to learn new tools.</p>
+  </div>
+</section>
+
+<!-- ──────────────── LEARNING PLAN ──────────────── -->
+<section id="learning">
+  <span class="section-num">06 / OPTIMAL LEARNING PLAN</span>
+  <h2>180 Days to Job-Ready — Day by Day Plan</h2>
+
+  <div class="reality">
+    <div class="label">Honest Prerequisite Check</div>
+    <p>This plan assumes you can code in at least one language (Python preferred), understand what a database is, and can dedicate 3–4 hours/day. If you're starting from absolute zero (no coding), add 60 days before this plan to learn basic Python. Don't skip this — you cannot fake it in interviews.</p>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-time"><span class="days">Days 1–15</span><span class="label">Phase 1</span></div>
+      <div class="tl-content">
+        <div class="tl-title">SQL Mastery — The Absolute Foundation</div>
+        <div class="tl-body">Write SQL 4 hours a day. No shortcuts. Window functions, CTEs, joins, aggregations, subqueries, performance basics. Use Mode Analytics SQL Tutorial, then SQLZoo, then real Kaggle datasets. By Day 15, you should be able to write complex analytical queries without looking anything up. This is non-negotiable. Data engineers who can't write fluent SQL are not data engineers.</div>
+        <div class="tl-tags">
+          <span class="tag">SQL (deep)</span>
+          <span class="tag">Window Functions</span>
+          <span class="tag">CTEs</span>
+          <span class="tag">Query Performance</span>
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time"><span class="days">Days 16–35</span><span class="label">Phase 2</span></div>
+      <div class="tl-content">
+        <div class="tl-title">Python for Data Engineering</div>
+        <div class="tl-body">Not data science Python. DE Python. Learn: file I/O, APIs/requests, error handling, logging, working with JSON/CSV/Parquet, Pandas basics, writing functions/classes, writing tests with pytest. Build 2–3 small scripts: pull data from a public API, clean it, write it to a local database. Make mistakes. Fix them.</div>
+        <div class="tl-tags">
+          <span class="tag">Python</span>
+          <span class="tag">APIs</span>
+          <span class="tag">Pandas</span>
+          <span class="tag">Testing</span>
+          <span class="tag">File Formats</span>
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time"><span class="days">Days 36–55</span><span class="label">Phase 3</span></div>
+      <div class="tl-content">
+        <div class="tl-title">Cloud Fundamentals + Data Warehousing</div>
+        <div class="tl-body">Pick ONE cloud (AWS recommended for market breadth, GCP for data-specific work). Learn S3/Cloud Storage, IAM, basic networking. Set up a free-tier Snowflake or BigQuery account. Load real data. Write queries. Understand concepts: data warehouse vs data lake vs lakehouse, OLAP vs OLTP, columnar storage, partitioning, clustering. AWS Cloud Practitioner certification is a bonus here — take it.</div>
+        <div class="tl-tags">
+          <span class="tag">AWS/GCP</span>
+          <span class="tag blue">Snowflake/BigQuery</span>
+          <span class="tag">Data Modeling</span>
+          <span class="tag blue">Star Schema</span>
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time"><span class="days">Days 56–80</span><span class="label">Phase 4</span></div>
+      <div class="tl-content">
+        <div class="tl-title">dbt — The Analytics Engineering Stack</div>
+        <div class="tl-body">dbt is now standard. Learn it. Build a full dbt project with models, tests, documentation, and materializations (tables, views, incremental). Take the official dbt Fundamentals course (free). Build a project using a public dataset (NYC taxi data, IMDB, Spotify). This project WILL be on your LinkedIn. dbt knowledge alone has gotten people junior DE jobs.</div>
+        <div class="tl-tags">
+          <span class="tag">dbt Core</span>
+          <span class="tag">Data Modeling</span>
+          <span class="tag">Testing</span>
+          <span class="tag">Documentation</span>
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time"><span class="days">Days 81–110</span><span class="label">Phase 5</span></div>
+      <div class="tl-content">
+        <div class="tl-title">Pipeline Orchestration — Airflow / Prefect</div>
+        <div class="tl-body">Learn Apache Airflow. Understand DAGs, task dependencies, scheduling, retries, sensors, hooks, operators. Set it up locally with Docker. Build a pipeline: ingest data from an API → store in S3 → transform in Snowflake → run dbt models → send Slack notification on failure. This is a complete pipeline. This is your portfolio centerpiece.</div>
+        <div class="tl-tags">
+          <span class="tag">Apache Airflow</span>
+          <span class="tag orange">Docker</span>
+          <span class="tag">ETL Pipeline</span>
+          <span class="tag orange">Git/GitHub</span>
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time"><span class="days">Days 111–135</span><span class="label">Phase 6</span></div>
+      <div class="tl-content">
+        <div class="tl-title">Spark + Big Data Fundamentals</div>
+        <div class="tl-body">Learn PySpark basics — RDDs, DataFrames, transformations vs actions, partitioning, shuffle operations. Use Databricks Community Edition (free). Understand when Spark is needed vs when it's overkill (most early-career jobs don't need Spark daily, but you will be asked about it in interviews). Build one Spark project processing a large public dataset.</div>
+        <div class="tl-tags">
+          <span class="tag">PySpark</span>
+          <span class="tag blue">Databricks</span>
+          <span class="tag">Distributed Computing</span>
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time"><span class="days">Days 136–165</span><span class="label">Phase 7</span></div>
+      <div class="tl-content">
+        <div class="tl-title">Build Your Portfolio Project + Apply</div>
+        <div class="tl-body">Build one end-to-end project: public API or dataset → ingestion (Python) → storage (S3/GCS) → orchestration (Airflow) → transformation (dbt) → warehouse (Snowflake/BigQuery) → visualization (Metabase/Superset). Write a detailed README. Document every design decision. Deploy it. Put it on GitHub. Write 3 LinkedIn posts documenting what you built and what you learned. Start applying while building. Don't wait until "done."</div>
+        <div class="tl-tags">
+          <span class="tag">End-to-End Project</span>
+          <span class="tag">GitHub</span>
+          <span class="tag orange">LinkedIn Posts</span>
+          <span class="tag red">START APPLYING</span>
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time"><span class="days">Days 166–180</span><span class="label">Phase 8</span></div>
+      <div class="tl-content">
+        <div class="tl-title">Interview Prep + Active Job Search</div>
+        <div class="tl-body">Practice: SQL interview questions (StrataScratch, DataLemur), system design for data systems (how to design a data warehouse, how to handle late arriving data), behavioral questions (STAR format), explain your project in 2 minutes. Apply to 5–10 roles per week. Track everything in a spreadsheet. Iterate your resume/LinkedIn based on response rate. Do not ghost recruiters — follow up once after 2 weeks.</div>
+        <div class="tl-tags">
+          <span class="tag red">Apply Now</span>
+          <span class="tag">SQL Interviews</span>
+          <span class="tag">System Design</span>
+          <span class="tag">Behavioral</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────── MARKET ──────────────── -->
+<section id="market">
+  <span class="section-num">07 / MARKET REALITY</span>
+  <h2>Current Market & Future Outlook</h2>
+
+  <div class="brutal">
+    <div class="brutal-title">2025 Market Reality — Unfiltered</div>
+    <p>The 2021–2022 hiring frenzy is over. Companies over-hired then, and layoffs followed in 2023–2024. The 2025 market is normalizing — not bad, not boom. Entry-level is harder than it was in 2021. But DE skills are still in genuine demand because data infrastructure is not discretionary for companies that want to compete on analytics or AI.</p>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Factor</th><th>Current State (2025)</th><th>Future (2027–2030)</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Job volume</td>
+          <td class="warn">Moderate. Selective hiring.</td>
+          <td class="green">Growing. AI adoption increases data needs.</td>
+        </tr>
+        <tr>
+          <td>Competition</td>
+          <td class="red">High for entry-level. Many bootcamp grads.</td>
+          <td class="warn">Will ease as companies need depth over volume.</td>
+        </tr>
+        <tr>
+          <td>Remote availability</td>
+          <td class="warn">RTO pressure at big cos, remote at startups/mid.</td>
+          <td class="warn">Hybrid will dominate. Full remote survives for senior roles.</td>
+        </tr>
+        <tr>
+          <td>Full-time vs Contract</td>
+          <td class="warn">70% FT / 30% contract roughly.</td>
+          <td class="accent">Contract growing — companies want flexibility.</td>
+        </tr>
+        <tr>
+          <td>AI impact on role</td>
+          <td class="warn">AI assists, doesn't replace. Copilots for SQL/Python.</td>
+          <td class="warn">AI will handle routine ETL. DEs shift to architecture/governance.</td>
+        </tr>
+        <tr>
+          <td>Skills in most demand</td>
+          <td class="accent">dbt, Snowflake, Spark, Airflow, cloud</td>
+          <td class="accent">+ real-time streaming, data contracts, LLM data pipelines</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Full-Time vs Contract — The Real Trade-off</h3>
+  <p>Full-time: stability, benefits, equity, slower pay growth but predictable. Contract: 30–50% more gross pay, no benefits, feast-or-famine pipeline, faster skill diversity. Most people start FT, build enough skill and network to contract at 5–7 years, then choose based on lifestyle. Both are valid. Don't romanticize contracting until you've built 2 years of full-time credibility.</p>
+</section>
+
+<!-- ──────────────── FOUNDATIONS ──────────────── -->
+<section id="foundations">
+  <span class="section-num">08 / FOUNDATIONS</span>
+  <h2>What You Cannot Skip vs What Can Wait</h2>
+
+  <h3>The Must-Learn Stack (Non-Excused)</h3>
+  <div class="skill-matrix">
+    <div class="skill-row">
+      <span class="skill-name">SQL (advanced)</span>
+      <div class="skill-bar-bg"><div class="skill-bar must" style="width:100%"></div></div>
+      <span class="skill-level must">MANDATORY</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">Python (scripting)</span>
+      <div class="skill-bar-bg"><div class="skill-bar must" style="width:100%"></div></div>
+      <span class="skill-level must">MANDATORY</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">One cloud platform</span>
+      <div class="skill-bar-bg"><div class="skill-bar must" style="width:100%"></div></div>
+      <span class="skill-level must">MANDATORY</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">dbt</span>
+      <div class="skill-bar-bg"><div class="skill-bar must" style="width:95%"></div></div>
+      <span class="skill-level must">MANDATORY</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">Git / GitHub</span>
+      <div class="skill-bar-bg"><div class="skill-bar must" style="width:95%"></div></div>
+      <span class="skill-level must">MANDATORY</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">Airflow or Prefect</span>
+      <div class="skill-bar-bg"><div class="skill-bar must" style="width:90%"></div></div>
+      <span class="skill-level must">MANDATORY</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">Data modeling concepts</span>
+      <div class="skill-bar-bg"><div class="skill-bar must" style="width:90%"></div></div>
+      <span class="skill-level must">MANDATORY</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">Docker basics</span>
+      <div class="skill-bar-bg"><div class="skill-bar must" style="width:80%"></div></div>
+      <span class="skill-level must">MANDATORY</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">Snowflake or BigQuery</span>
+      <div class="skill-bar-bg"><div class="skill-bar must" style="width:85%"></div></div>
+      <span class="skill-level must">MANDATORY</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">PySpark (basics)</span>
+      <div class="skill-bar-bg"><div class="skill-bar nice" style="width:65%"></div></div>
+      <span class="skill-level nice">LEARN SOON</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">Kafka (conceptual)</span>
+      <div class="skill-bar-bg"><div class="skill-bar nice" style="width:55%"></div></div>
+      <span class="skill-level nice">LEARN SOON</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">Terraform / IaC</span>
+      <div class="skill-bar-bg"><div class="skill-bar nice" style="width:50%"></div></div>
+      <span class="skill-level nice">NICE TO HAVE</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">Kubernetes</span>
+      <div class="skill-bar-bg"><div class="skill-bar optional" style="width:30%"></div></div>
+      <span class="skill-level optional">LATER</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">Flink / real-time streaming</span>
+      <div class="skill-bar-bg"><div class="skill-bar optional" style="width:25%"></div></div>
+      <span class="skill-level optional">LATER</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">ML concepts</span>
+      <div class="skill-bar-bg"><div class="skill-bar optional" style="width:20%"></div></div>
+      <span class="skill-level optional">LATER</span>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────── DSA/OOP/SYSTEM DESIGN ──────────────── -->
+<section id="dsa">
+  <span class="section-num">09 / DSA · OOP · SYSTEM DESIGN</span>
+  <h2>Do You Need DSA, OOP & System Design?</h2>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-title">Data Structures & Algorithms (DSA)</div>
+      <div class="card-body">
+        <strong style="color: var(--warn)">Relevance: Low for day-to-day. Medium for interviews at big tech.</strong><br><br>
+        You will not implement a binary tree on the job. You will never sort a linked list. However, FAANG and large tech companies still ask LeetCode in DE interviews. For most companies (startups, mid-size), SQL and system design replace DSA. Know: basic time complexity (O notation), hash maps, arrays. Leetcode easy/medium is sufficient. Do not spend 3 months on LeetCode — that is a software engineering detour.
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Object-Oriented Programming (OOP)</div>
+      <div class="card-body">
+        <strong style="color: var(--accent)">Relevance: Medium. More important than most people say.</strong><br><br>
+        You will write Python classes for operators, connectors, and utilities. Understanding OOP makes your code professional, maintainable, and testable. Learn: classes, inheritance, encapsulation, composition. Don't go deep into design patterns — just understand the concepts enough to write clean Python code and review others' code. This is a 2-week topic, not a 6-month course.
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">System Design (Data-Specific)</div>
+      <div class="card-body">
+        <strong style="color: var(--success)">Relevance: High. VERY important for senior roles.</strong><br><br>
+        Not generic system design (like designing Twitter). Data systems design: how do you design a data warehouse? How do you handle late arriving data? How do you design a real-time ingestion system? How do you version schemas? How do you build for 10x scale? This is interviewed directly at mid-senior level. Start with concepts early, go deep after 1 year of experience. Read "Designing Data-Intensive Applications" by Martin Kleppmann — this book is the bible.
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-title">The One Book Every Data Engineer Must Read</div>
+    <p>"Designing Data-Intensive Applications" by Martin Kleppmann. It covers databases, replication, distributed systems, consistency, streaming — everything you need to understand why data systems are built the way they are. Read it after 6 months of learning — not before, or it won't click.</p>
+  </div>
+</section>
+
+<!-- ──────────────── ENTRY PATH ──────────────── -->
+<section id="entry">
+  <span class="section-num">10 / ENTRY PATH</span>
+  <h2>Do You Need a Prior Role Before Data Engineer?</h2>
+
+  <div class="brutal">
+    <div class="brutal-title">The Honest Answer</div>
+    <p>Yes and no. You CAN get a data engineer job directly with no prior tech experience — but it is significantly harder than transitioning from a related role. Here are the realistic paths, ranked by probability of success:</p>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Entry Path</th><th>Difficulty</th><th>Timeline</th><th>Strategy</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>From Software Dev background</strong></td>
+          <td class="green">Easiest</td>
+          <td>3–6 months upskill</td>
+          <td>Learn SQL deep + DE-specific tools. Your coding is already credible.</td>
+        </tr>
+        <tr>
+          <td><strong>From Data Analyst role</strong></td>
+          <td class="green">Easy</td>
+          <td>4–8 months upskill</td>
+          <td>You know the data. Add Python pipelines, Airflow, cloud. Natural progression.</td>
+        </tr>
+        <tr>
+          <td><strong>From BI Developer / SQL role</strong></td>
+          <td class="accent">Moderate</td>
+          <td>6–10 months</td>
+          <td>SQL is there. Add Python, orchestration, cloud. Gap is on engineering side.</td>
+        </tr>
+        <tr>
+          <td><strong>From non-tech career (true beginner)</strong></td>
+          <td class="warn">Hard</td>
+          <td>12–18 months</td>
+          <td>Strategy: get any data-adjacent role first (data analyst, data ops). Then pivot to DE.</td>
+        </tr>
+        <tr>
+          <td><strong>Direct from bootcamp / self-taught</strong></td>
+          <td class="red">Very Hard</td>
+          <td>12–24 months total</td>
+          <td>Must have strong portfolio + networking. Aim for smaller companies first.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <div class="callout-title">Strategic Path If You Have No Tech Background</div>
+    <p>Get a data analyst or junior BI role first (3–6 months of prep). Spend 12–18 months in that role learning SQL + the business context. Then pivot to DE. This 2-step path gets you into a $160K senior DE role by age 30 more reliably than trying to jump straight in and spending 2 years job hunting from scratch. Do not be too proud for this. The data analyst role is not beneath you — it is the smart move.</p>
+  </div>
+</section>
+
+<!-- ──────────────── LINKEDIN ──────────────── -->
+<section id="linkedin">
+  <span class="section-num">11 / LINKEDIN STRATEGY</span>
+  <h2>LinkedIn — Zero Red Flags, Maximum Signal</h2>
+
+  <div class="li-mock">
+    <div class="li-banner"></div>
+    <div class="li-profile-area">
+      <div class="li-avatar">DE</div>
+      <div class="li-name">[Your Name]</div>
+      <div class="li-headline">Data Engineer | Building data pipelines with Python · dbt · Airflow · Snowflake | Open to opportunities</div>
+      <div class="li-section-title">About (What it should say)</div>
+      <div class="li-item">Lead with what you build, not who you are. "I build production data pipelines that move, transform, and deliver reliable data at scale." Not "I am passionate about data."</div>
+      <div class="li-item">List your concrete stack: Python, SQL, dbt, Airflow, Snowflake, AWS S3. Not soft skills.</div>
+      <div class="li-item">Reference 1 specific project with a result: "Built an end-to-end pipeline ingesting 10M+ records daily from 5 sources."</div>
+      <div class="li-item">End with a clear CTA: "Looking for DE roles where I can work on [specific domain] challenges."</div>
+      <div class="li-section-title">Featured Section — Use It</div>
+      <div class="li-item">Pin your best GitHub project. Pin your best LinkedIn post. Pin a blog post if you write one.</div>
+      <div class="li-section-title">Skills Section</div>
+      <div class="li-item">Top 5: SQL · Python · dbt · Apache Airflow · Snowflake. No "Microsoft Word." No "communication."</div>
+    </div>
+  </div>
+
+  <h3>Headline Formula That Works</h3>
+  <p style="font-family: 'DM Mono', monospace; background: var(--surface); padding: 1rem; border-radius: 6px; font-size: 13px; color: var(--accent); border: 1px solid var(--border);">Data Engineer | [Tool 1] · [Tool 2] · [Tool 3] | [One Specific Outcome or Domain]</p>
+
+  <div class="checklist">
+    <h3>Red Flags to Remove</h3>
+    <div class="check-item"><div class="check-icon skip">✕</div><div class="check-text"><strong>"Aspiring data engineer"</strong> — Never use aspiring. You are a data engineer who is building experience. The word aspiring triggers recruiters to move on.</div></div>
+    <div class="check-item"><div class="check-icon skip">✕</div><div class="check-text"><strong>Empty about section</strong> — If a recruiter can't understand what you do in 5 seconds, they're gone.</div></div>
+    <div class="check-item"><div class="check-icon skip">✕</div><div class="check-text"><strong>No GitHub link</strong> — DE with no visible code is a black box. Link your GitHub everywhere.</div></div>
+    <div class="check-item"><div class="check-icon skip">✕</div><div class="check-text"><strong>Generic job descriptions</strong> — "Responsible for data pipelines" tells me nothing. "Built 15 dbt models serving 50K daily queries" tells me everything.</div></div>
+    <div class="check-item"><div class="check-icon skip">✕</div><div class="check-text"><strong>Listing Tableau and Excel as top skills</strong> — These scream analyst, not engineer. List them lower if at all.</div></div>
+    <div class="check-item"><div class="check-icon must">✓</div><div class="check-text"><strong>Post consistently</strong> — 1–2 posts per week showing what you're learning or building. Not motivational quotes. Actual technical content. Even "I debugged a tricky Airflow issue today — here's what I learned" is gold.</div></div>
+    <div class="check-item"><div class="check-icon must">✓</div><div class="check-text"><strong>Engage in comments</strong> — Comment on posts by senior DEs with thoughtful additions. This gets you visible without having followers yet.</div></div>
+  </div>
+</section>
+
+<!-- ──────────────── PERSONAL BRAND ──────────────── -->
+<section id="brand">
+  <span class="section-num">12 / PUBLIC EXPOSURE & BRAND</span>
+  <h2>How to Show You're the Real Thing</h2>
+
+  <div class="reality">
+    <div class="label">The Hard Truth</div>
+    <p>Recruiters get hundreds of applications. A great resume gets you a phone screen. What makes you unforgettable — and makes recruiters reach OUT to you — is a visible technical presence. Not follower count. Not influencer energy. Specific, credible, technical content that signals you actually do the work.</p>
+  </div>
+
+  <h3>Projects That Signal Credibility (Not Just "Learning")</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-title">End-to-End Pipeline Project</div>
+      <div class="card-body">Public API → Python ingestion → S3/GCS → Airflow orchestration → dbt transformation → Snowflake/BigQuery → dashboard. Document everything. Deploy it. Write a README that explains every architectural decision and why you made it. This is your #1 portfolio piece.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">dbt Public Project</div>
+      <div class="card-body">Pick a public dataset (NBA stats, Reddit data, COVID data). Build a complete dbt project with staging, intermediate, and mart layers. Add data tests. Add documentation with descriptions. Put on GitHub. This shows you understand the full transformation stack.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Data Quality Framework</div>
+      <div class="card-body">Build a small data quality monitoring system using Great Expectations or dbt tests + Slack alerts. Companies care deeply about data quality. Being able to say "I built a DQ framework" is a significant differentiator at junior level.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Open Source Contribution</div>
+      <div class="card-body">Contribute to dbt-core, Apache Airflow, or any DE tool on GitHub. Even fixing documentation or writing a small test counts. Your GitHub contributions graph showing consistent activity signals a working engineer, not a student.</div>
+    </div>
+  </div>
+
+  <h3>LinkedIn Content Strategy</h3>
+  <ul>
+    <li><strong>Technical breakdown posts:</strong> "Here's how I solved [specific problem] in Airflow/dbt/Spark." One post per project. Show your code. Show your thinking.</li>
+    <li><strong>What I learned this week:</strong> Short posts documenting one thing you learned. "Learned the difference between CTAS and CREATE TABLE in Snowflake. Here's when to use each." Small but consistent.</li>
+    <li><strong>Project launch posts:</strong> "I just shipped a pipeline that does [X]. Here's the architecture (diagram included). GitHub link in comments." Always include the GitHub link.</li>
+    <li><strong>Opinions on tools:</strong> "Why I chose dbt over raw SQL for transformations in my project." Nuanced opinions signal experience. Avoid generic hot takes.</li>
+    <li><strong>Do NOT post:</strong> "So excited to start my data engineering journey!" — This is invisible noise. What you built is signal. Your excitement is noise.</li>
+  </ul>
+
+  <h3>Other Visibility Levers</h3>
+  <ul>
+    <li><strong>Write on Medium or Substack</strong> — Technical tutorials rank on Google. One good tutorial can drive recruiter traffic for years.</li>
+    <li><strong>Speak at local meetups</strong> — "How I built my first production Airflow DAG" is enough. Local data meetups are desperate for speakers.</li>
+    <li><strong>Join and contribute in communities</strong> — dbt Slack, Data Engineering Discord, r/dataengineering. Answer questions. You learn by teaching.</li>
+    <li><strong>DataTalks.Club programs</strong> — Free, community-based, public cohorts. Your peers become your network.</li>
+  </ul>
+</section>
+
+<!-- ──────────────── OTHER FACTORS ──────────────── -->
+<section id="factors">
+  <span class="section-num">13 / OTHER CRITICAL FACTORS</span>
+  <h2>Everything Else You Must Understand</h2>
+
+  <h3>People Skills — Not Optional</h3>
+  <p>Data engineers sit between technical teams and business teams. If you can't explain why a pipeline failed to a non-technical product manager, or push back on an unreasonable data request with a business case, your technical skills are 50% as valuable. The DEs who grow fastest are the ones who can translate: "Our ingestion job is idempotent and runs on a 6-hour lag with a 2-hour SLA" → "Your dashboard will always reflect data from 8 hours ago, and if you need fresher data, here's what it costs."</p>
+
+  <div class="brutal">
+    <div class="brutal-title">People Skills That Actually Matter</div>
+    <p><strong>Saying no with a plan:</strong> "We can't do real-time here, but we can do 15-minute batch which solves your actual use case."</p>
+    <p><strong>Data literacy teaching:</strong> Teaching analysts to write better SQL, helping PMs understand what data is available — this is how you become indispensable.</p>
+    <p><strong>Stakeholder communication on incidents:</strong> "The pipeline failed at 3am. Here's what broke, here's what we've already fixed, here's the new monitoring we added." Written, clear, no panic.</p>
+    <p><strong>Knowing when to ask for help:</strong> Don't sit on a blocker for 2 days quietly. Senior engineers are judged on their ability to escalate intelligently — not on being able to solve everything alone.</p>
+  </div>
+
+  <h3>Understanding Data Systems at a Conceptual Level</h3>
+  <p>Beyond tools, you need to understand why data systems work the way they do. This means: understanding eventual consistency vs strong consistency, understanding why columnar storage is faster for analytics, why partitioning matters, what happens during a network partition, what makes a data pipeline idempotent, why late-arriving data is a real problem and how different systems handle it. This conceptual depth is what separates a data engineer from a "data pipeline button-pusher."</p>
+
+  <h3>Before You Make the Move — Check These</h3>
+  <div class="checklist">
+    <div class="check-item"><div class="check-icon must">✓</div><div class="check-text"><strong>Financial runway:</strong> If self-studying, can you sustain 6–12 months without full income? The market doesn't care about your timeline. Build a buffer.</div></div>
+    <div class="check-item"><div class="check-icon must">✓</div><div class="check-text"><strong>Domain interest alignment:</strong> Do you actually find data infrastructure interesting? Or are you chasing salary? Both are valid reasons, but interest = stamina during hard months.</div></div>
+    <div class="check-item"><div class="check-icon must">✓</div><div class="check-text"><strong>Network starting point:</strong> Do you know even 2–3 people in the data space? If not, start there. 60% of junior DE hires happen through referral or recruiter outreach, not cold applications.</div></div>
+    <div class="check-item"><div class="check-icon must">✓</div><div class="check-text"><strong>Target company type:</strong> Know what kind of company you're targeting — startup, enterprise, FAANG. Each has a different interview style and skill prioritization. Prepare for one first.</div></div>
+    <div class="check-item"><div class="check-icon must">✓</div><div class="check-text"><strong>Geography or remote strategy:</strong> Are you in a data hub (NYC, SF, Austin, Seattle)? If not, you must have a remote strategy — and compete globally for remote roles.</div></div>
+    <div class="check-item"><div class="check-icon later">!</div><div class="check-text"><strong>Certifications:</strong> AWS Cloud Practitioner is worth doing early. Snowflake SnowPro, dbt certification are worth it after you have some experience. Don't over-certify — certs don't replace GitHub projects.</div></div>
+    <div class="check-item"><div class="check-icon skip">✕</div><div class="check-text"><strong>Don't do a $15,000 bootcamp</strong> — There is no DE bootcamp worth that price. The free resources (dbt Fundamentals, DataTalks.Club Data Engineering Zoomcamp, Coursera cloud courses) cover everything you need for less than $200 total.</div></div>
+  </div>
+
+  <h3>The Underrated Key to Everything</h3>
+  <div class="mindset-quote"><p>"Consistency over intensity. 3 hours every single day for 180 days beats 12 hours on 3 random weekends every time. Data engineering is a craft. Crafts are built through repetition, not sprints."</p></div>
+</section>
+
+<footer>
+  <p>Built as a brutal, honest, bias-free guide to data engineering. No sponsors. No affiliate links. Just reality.</p>
+  <p style="margin-top: 0.5rem; color: var(--muted2);">Start today. Not Monday. Not next month. Today.</p>
+</footer>
+
+</body>
+</html>
